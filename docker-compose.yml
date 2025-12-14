@@ -1,0 +1,21 @@
+services:
+  mockup-api:
+    build: .
+    container_name: mockup-composer
+    volumes:
+      - ./config:/app/config
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - SpaceTechNet
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.mockup.rule=Host(`api-mockup.techspacesports.com.br`)"
+      - "traefik.http.routers.mockup.entrypoints=websecure"
+      - "traefik.http.routers.mockup.tls.certresolver=letsencryptresolver"
+      - "traefik.http.services.mockup.loadbalancer.server.port=3001"
+
+networks:
+  SpaceTechNet:
+    external: true

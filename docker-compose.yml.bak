@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  mockup-api:
+    build: .
+    container_name: mockup-composer
+    ports:
+      - "8080:3001"
+    volumes:
+      - ./config:/app/config
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
